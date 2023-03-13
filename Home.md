@@ -1,17 +1,21 @@
 # Running the pyCSEP jupyter notebook
 
 ## Install Docker on your computer
+
 Retrieve a Docker client from the Docker home page:
 [Docker Home Page](https://docker.com)
 
 ## Clone this repo on your computer
+
 $ git clone https://github.com/sceccode/create_pycsep_docker
 
 ## Create a "target" subdirectory
+
 After cloning this repository, create a subdirectory called ./target
 This directory will be the place that output files are saved on your computer.
 
 ## Run the "run_pycsep_jup.sh script
+
 From a terminal windown on your computer, run the script "./run_pycsep_jup.sh
 
 ```
@@ -46,11 +50,28 @@ Status: Downloaded newer image for sceccode/pycsep_jup:latest
 ```
 
 ## Open a browser on your computer
-Open a browser on your computer, and 
+
+Open a browser on your computer then paste the notebook URL into your browser address.
 
 ## Paste the URL into your browser address:
 
 Copy the URL given in the last line above: In this case above, the correct URL was: (http://127.0.0.1:8888/?token=ff003b06a352844e0cf9ff5fdbe9d602603dd7819637047c). When you run the docker image, the URL you see will be different. Then paste this URL into your browser address.
 
 ## Click on the jupyter notebook
+
 When you see the juypter notebook appear in your browser, click on the notebook to view the pyCSEP training materials.
+
+
+## Information about the Docker Images and Notebooks:
+
+A Docker container created from this pycsep requires that a subdirectory, called "target" exists where the docker
+pycsep is invoked. This ./target subdirectory will be mounted in the image, and output results will be written
+there, so they are exchanged with the docker image.
+
+## Command to run notebook inside container is:
+
+The run_pycsep_jup.py script, starts the docker image with commands that will open a ports between the container and the host computer. It starts the Docker container with a command like this: docker run -it -p 8888:8888 image:version
+
+The Dockefile contains instructions to start the jupyter notebook with the following commands, inside the Container : jupyter notebook --ip 0.0.0.0 --no-browser --allow-root
+
+When the docker images starts, it prints a URL in the terminal window. The user then can copy that url and paste it into a browser on their computer, and jupyter notebook, with pycsep installed is available and accessible in their browser. The inputs and results are exchanged between the notebook and the users computer through the a subdirectory called ./target which is directory that is accessible both inside the container, and on the users computer.
